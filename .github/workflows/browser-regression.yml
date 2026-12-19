@@ -1,0 +1,35 @@
+name: V19 browser regression
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit
+      - name: Run browser regression with pinned Linux Chromium
+        run: |
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(node browser-tests/chromium-path.mjs)"
+          npm run test:site
+      - name: Save V19 baselines, comparison images and test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v19-browser-evidence
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 30
+          if-no-files-found: ignore

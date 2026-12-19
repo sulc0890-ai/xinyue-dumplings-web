@@ -1,0 +1,1 @@
+{"name":"xinyue-v19-regression","private":true,"scripts":{"test:site":"playwright test"},"devDependencies":{"@playwright/test":"1.66.1","@sparticuz/chromium":"158.0.1","pixelmatch":"8.0.0","pngjs":"7.0.0"}}
