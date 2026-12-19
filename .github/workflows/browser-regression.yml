@@ -30,6 +30,7 @@ jobs:
           name: v19-browser-evidence
           path: |
             playwright-report/
+            browser-results.json
             test-results/
           retention-days: 30
           if-no-files-found: ignore
