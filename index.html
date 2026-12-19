@@ -298,11 +298,11 @@ dialog{padding:0;border:0;background:var(--ivory);color:var(--ink);width:min(900
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(toggle.getAttribute('aria-expanded')==='true'){navOpen(false);toggle.focus()}}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.dataset.open==='true'){navOpen(false);toggle.focus()}});
  window.matchMedia('(min-width:731px)').addEventListener('change',()=>navOpen(false));
- const photos=$$('.dish-shot img').map(i=>({src:i.getAttribute('src'),alt:i.alt}));
+ const pictureFor=id=>document.getElementById(id+'-flavor').closest('.dish').querySelector('.dish-shot img');
  const data={
-  chicken:{idx:0,name:'雞毛餃子',taste:'清鮮・豆甜',ingredients:'農家跑山雞 × 毛豆',description:'細嫩的跑山雞肉與整顆台灣毛豆，各有各的口感，也都是含蛋白質的食材。至於雞毛？一根也沒有。',pair:'餐桌提案｜先吃原味，再配清湯或燙青菜。'},
-  beef:{idx:1,name:'麻牛餃子',taste:'川麻・肉香',ingredients:'特製麻辣滷汁 × 牛腩',description:'牛腩泡過大粒辛料熬的麻辣滷汁，剁成細餡仍吃得到肉香。花椒的麻後到，夠勁，但不跟肉搶戲。',pair:'餐桌提案｜配清脆小黃瓜，讓麻香與清脆互相襯托。'},
-  pork:{idx:2,name:'酸寶餃子',taste:'酸爽・多汁',ingredients:'東北大酸白菜 × 豬後腿肉',description:'空運來的東北大酸白菜，天然發酵的酸爽直接入餡。豬後腿肉三分肥、七分瘦，汁多餡滿，到最後還有酸香。',pair:'餐桌提案｜和家常熱炒同桌，吃一顆，換個口味。'}
+  chicken:{name:'雞毛餃子',taste:'清鮮・豆甜',ingredients:'農家跑山雞 × 毛豆',description:'細嫩的跑山雞肉與整顆台灣毛豆，各有各的口感，也都是含蛋白質的食材。至於雞毛？一根也沒有。',pair:'餐桌提案｜先吃原味，再配清湯或燙青菜。'},
+  beef:{name:'麻牛餃子',taste:'川麻・肉香',ingredients:'特製麻辣滷汁 × 牛腩',description:'牛腩泡過大粒辛料熬的麻辣滷汁，剁成細餡仍吃得到肉香。花椒的麻後到，夠勁，但不跟肉搶戲。',pair:'餐桌提案｜配清脆小黃瓜，讓麻香與清脆互相襯托。'},
+  pork:{name:'酸寶餃子',taste:'酸爽・多汁',ingredients:'東北大酸白菜 × 豬後腿肉',description:'空運來的東北大酸白菜，天然發酵的酸爽直接入餡。豬後腿肉三分肥、七分瘦，汁多餡滿，到最後還有酸香。',pair:'餐桌提案｜和家常熱炒同桌，吃一顆，換個口味。'}
  };
  const dialog=$('#dish-dialog');
  let last=null;
@@ -355,10 +355,10 @@ dialog{padding:0;border:0;background:var(--ivory);color:var(--ink);width:min(900
 
  if(typeof dialog.showModal==='function'){
   $$('.detail').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>{
-   last=b;const d=data[b.dataset.dish];
+   last=b;const id=b.dataset.dish,d=data[id],photo=pictureFor(id);
    $('#dtaste').textContent=d.taste;$('#dname').textContent=d.name;$('#ding').textContent=d.ingredients;
    $('#ddescription').textContent=d.description;$('#dpair').textContent=d.pair;
-   $('#dimage').src=photos[d.idx].src;$('#dimage').alt=photos[d.idx].alt;
+   $('#dimage').src=photo.getAttribute('src');$('#dimage').alt=photo.alt;
    dialog.showModal();document.documentElement.style.overflow='hidden';
   })});
   $('.d-close').addEventListener('click',()=>dialog.close());
@@ -384,8 +384,8 @@ dialog{padding:0;border:0;background:var(--ivory);color:var(--ink);width:min(900
    el.setAttribute('aria-selected',String(on));el.tabIndex=on?0:-1;
    panel.hidden=!on;panel.setAttribute('role','tabpanel');panel.tabIndex=0;
   });
-  const d=data[tabs[index].id.slice(4)], pic=$('#table-photo');
-  pic.src=photos[d.idx].src;pic.alt=photos[d.idx].alt;$('#table-caption').textContent=d.name+'｜'+d.taste;
+  const id=tabs[index].id.slice(4), d=data[id], pic=$('#table-photo'), photo=pictureFor(id);
+  pic.src=photo.getAttribute('src');pic.alt=photo.alt;$('#table-caption').textContent=d.name+'｜'+d.taste;
   if(move)tabs[index].focus();
   if(!paused){const targets=[document.getElementById(tabs[index].getAttribute('aria-controls')), $('.table-figure')];targets.forEach(el=>{el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')});}
   scheduleTable();
