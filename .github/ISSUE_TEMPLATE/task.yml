@@ -1,0 +1,42 @@
+name: 網站任務
+description: 建立可交付、可驗收的網站任務
+title: "[任務] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目標
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: 相關公開連結與脈絡
+  - type: textarea
+    id: scope
+    attributes:
+      label: 範圍
+      description: 包含與不包含的項目，是否允許修改 index.html
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 驗收標準
+      placeholder: |
+        - [ ] 條件一
+        - [ ] 條件二
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: 負責者
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: 風險與注意事項
+      description: 正式網站、品牌內容、費用與公開資訊；勿填私人資料或密鑰
